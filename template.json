@@ -1,0 +1,113 @@
+{
+  "Actor": {
+    "types": ["character", "unite"],        
+    "htmlFields": ["biography"],
+
+    "character": {
+      "biography": "",
+      "origin": {
+        "region": "",
+        "languages": []
+      },
+      "creationPoints": 200,
+      "health": {
+        "value": 10,
+        "min": 0,
+        "max": 10
+      },
+      "power": {
+        "value": 5,
+        "min": 0,
+        "max": 5
+      },
+      "pc": {
+        "value": 3,
+        "min": 0,
+        "max": 3
+      },
+      "gold": {
+        "value": 0
+      },
+      "cuivre": {
+        "value": 0
+      },
+      "ether": {
+        "name": ""
+      },
+      "characteristics": {
+        "cc": { "value": 10, "label": "Capacité de Combat", "modifier": [] },
+        "ct": { "value": 0,  "label": "Capacité de Tir",    "modifier": [] },
+        "mental":      { "value": 0, "label": "Mental",     "modifier": [] },
+        "social":      { "value": 0, "label": "Social",     "modifier": [] },
+        "force":       { "value": 0, "label": "Force",      "modifier": [] },
+        "agilite":     { "value": 0, "label": "Agilité",    "modifier": [] },
+        "endurance":   { "value": 0, "label": "Endurance",  "modifier": [] },
+        "furtivite":   { "value": 0, "label": "Furtivité",  "modifier": [] },
+        "rapidite":    { "value": 0, "label": "Rapidité",   "modifier": [] },
+        "perception":  { "value": 0, "label": "Perception", "modifier": [] },
+        "devotion":    { "value": 0, "label": "Dévotion",   "modifier": [] },
+        "intelligence":{ "value": 0, "label": "Intelligence","modifier": [] }
+      },
+      "resistances": {
+        "fire": 0, "water": 0, "wind": 0,
+        "earth": 0, "acid": 0,  "light": 0,
+        "magic": 0
+      },
+      "armor": {
+        "head": 0, "torso": 0, "hands": 0,
+        "legs": 0, "feet": 0
+      },
+      "spells": {}
+    },
+
+
+    "unite": {
+      "categorie": "infanterie",    
+      "attributes": {
+        "attaque": { "value": 0, "min": 0, "max": 100 },
+        "defense": { "value": 0, "min": 0, "max": 100 },
+        "pv":      { "value": 0, "min": 0, "max": 100 },
+        "vitesse": { "value": 0, "min": 0, "max": 20 }
+      },
+      "groups": {
+        "archerie": {
+          "portee":    { "value": 0, "min": 0, "max": 30 },
+          "munitions": { "value": 0, "min": 0, "max": 50 }
+        }
+      },
+      "capacites": []            
+    }
+  },
+
+  "Item": {
+    "types": ["item", "weapon", "armor"],
+    "htmlFields": ["description"],
+
+    "item": {
+      "description": "",
+      "quantity": 1,
+      "weight": 0,
+      "attributes": {},
+      "groups": {}
+    },
+
+    "weapon": {
+      "description": "",
+      "damage": "1d6",
+      "range": "Corps à corps",
+      "weaponType": "Tranchante",
+      "weight": 1,
+      "attributes": {},
+      "groups": {}
+    },
+
+    "armor": {
+      "description": "",
+      "armorValue": 2,
+      "slot": "Torse",
+      "weight": 2,
+      "attributes": {},
+      "groups": {}
+    }
+  }
+}

@@ -1,0 +1,111 @@
+<form class="flexcol {{cssClass}} unit-sheet" autocomplete="off">
+
+  <!-- NAVIGATION -->
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item active" data-tab="stats">📊 Statistiques</a>
+    <a class="item" data-tab="capacites">✨ Capacités</a>
+  </nav>
+
+  <!-- CORPS PRINCIPAL -->
+  <section class="sheet-body">
+
+    <!-- ONGLET STATISTIQUES -->
+    <div class="tab stats active" data-group="primary" data-tab="stats">
+
+      <!-- IMAGE + NOM/CATÉGORIE + FACTION -->
+      <div class="unit-top">
+        <!-- Image principale -->
+        <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+
+        <!-- Infos unité -->
+        <div class="unit-meta">
+          <input type="text" class="unit-name" name="name" value="{{data.name}}" placeholder="Nom de l’unité" />
+          <select class="unit-category" name="system.categorie">
+            <option value="infanterie" {{#if (eq systemData.categorie "infanterie")}}selected{{/if}}>⚔️ Infanterie</option>
+            <option value="cavalerie"  {{#if (eq systemData.categorie "cavalerie")}}selected{{/if}}>🐎 Cavalerie</option>
+            <option value="archer"     {{#if (eq systemData.categorie "archer")}}selected{{/if}}>🏹 Archer</option>
+            <option value="monstre"    {{#if (eq systemData.categorie "monstre")}}selected{{/if}}>🐲 Monstre</option>
+          </select>
+        </div>
+
+        <!-- Faction (Pays) -->
+        <div class="unit-faction-block">
+          <select name="system.faction" class="unit-faction">
+            <option value="aeleon"   {{#if (eq systemData.faction "aeleon")}}selected{{/if}}>Aeleon</option>
+            <option value="valorion" {{#if (eq systemData.faction "valorion")}}selected{{/if}}>Valorion</option>
+            <option value="hyperion" {{#if (eq systemData.faction "hyperion")}}selected{{/if}}>Hyperion</option>
+          </select>
+          <img class="faction-icon" src="systems/arkania/assets/factions/{{systemData.faction}}.png" alt="Blason de faction" />
+        </div>
+      </div>
+
+      <!-- STATS PRINCIPALES -->
+      <section class="main-stats">
+        <div class="stat"><label>⚔️ Attaque</label>
+          <input type="number" name="system.attributes.attaque.value" value="{{systemData.attributes.attaque.value}}" min="0"/>
+        </div>
+        <div class="stat"><label>🛡️ Défense</label>
+          <input type="number" name="system.attributes.defense.value" value="{{systemData.attributes.defense.value}}" min="0"/>
+        </div>
+        <div class="stat">
+          <label>❤️ PV</label>
+          <div class="pv-bar">
+            <!-- PV courants -->
+            <input type="number"
+                  name="system.attributes.pv.value"
+                  value="{{systemData.attributes.pv.value}}"
+                  min="{{systemData.attributes.pv.min}}"
+                  max="{{systemData.attributes.pv.max}}"
+                  style="width: 4em;" />
+            /
+            <!-- PV maximum éditable -->
+            <input type="number"
+                  name="system.attributes.pv.max"
+                  value="{{systemData.attributes.pv.max}}"
+                  min="1"
+                  style="width: 4em;" />
+          </div>
+        </div>
+
+        <div class="stat"><label>🏃 Vitesse</label>
+          <input type="number" name="system.attributes.vitesse.value" value="{{systemData.attributes.vitesse.value}}" min="0"/>
+        </div>
+      </section>
+
+      <!-- SECTION ARCHERIE -->
+      <fieldset class="archery-section">
+        <legend>🏹 Archerie</legend>
+        <div class="archery-grid">
+          <label class="form-group">
+            <span class="label-text">🎯 Portée</span>
+            <input type="number" name="system.groups.archerie.portee.value" value="{{systemData.groups.archerie.portee.value}}" min="0"/>
+          </label>
+          <label class="form-group">
+            <span class="label-text">📦 Munitions</span>
+            <input type="number" name="system.groups.archerie.munitions.value" value="{{systemData.groups.archerie.munitions.value}}" min="0"/>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- ONGLET CAPACITÉS -->
+    <div class="tab capacites" data-group="primary" data-tab="capacites">
+      <ul class="capacity-list">
+        {{#each systemData.capacites as |cap index|}}
+          <li class="capacity-item">
+            <header>
+              <input class="capacity-name" type="text" name="system.capacites.{{index}}.nom" value="{{cap.nom}}" placeholder="Nom"/>
+              <button type="button" class="delete-capacity" data-index="{{index}}" title="Supprimer">🗑️</button>
+            </header>
+            <textarea class="capacity-desc" name="system.capacites.{{index}}.description" placeholder="Description">{{cap.description}}</textarea>
+          </li>
+        {{/each}}
+        {{#unless systemData.capacites.length}}
+          <p class="no-capacities">🔹 Aucune capacité pour le moment.</p>
+        {{/unless}}
+      </ul>
+      <button type="button" class="add-capacity">➕ Ajouter une capacité</button>
+    </div>
+
+  </section>
+</form>

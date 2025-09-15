@@ -1,0 +1,17 @@
+<header class="attributes-header flexrow">
+  <span class="attribute-key">Clé</span>
+  <span class="attribute-value">Valeur</span>
+  <span class="attribute-label">Étiquette</span>
+  <span class="attribute-dtype">Type</span>
+  <a class="attribute-control" data-action="create"><i class="fas fa-plus"></i></a>
+</header>
+
+{{> "systems/arkania/templates/parts/sheet-attributes.html" attributes=systemData.attributes dtypes=dtypes}}
+
+<div class="groups">
+  {{> "systems/arkania/templates/parts/sheet-groups.html" attributes=systemData.attributes groups=systemData.groups dtypes=dtypes}}
+  <div class="group-controls flexrow">
+    <input class="group-prefix" type="text" value="" />
+    <a class="button group-control" data-action="create-group"><i class="fas fa-plus"></i> Ajouter un groupe</a>
+  </div>
+</div>

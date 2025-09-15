@@ -1,0 +1,222 @@
+<form class="flexcol {{cssClass}}" autocomplete="off">
+
+  <!-- ONGLETS -->
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item" data-tab="general">Général</a>
+    <a class="item" data-tab="inventory"><i class="fas fa-boxes-stacked"></i><span>Inventaire</span></a>
+    <a class="item" data-tab="resistances">Résistances</a>
+    <a class="item" data-tab="armor">Armure</a>
+    <a class="item" data-tab="skills">Sorts & Compétences</a>
+  </nav>
+
+  <!-- CORPS DE LA FICHE -->
+  <section class="sheet-body">
+
+    <!-- Onglet Général -->
+    <div class="tab general" data-group="primary" data-tab="general">
+      <div class="general-grid">
+
+        <!-- Colonne de gauche : portrait + stats rapides -->
+        <div class="left-column">
+
+          <!-- Portrait & identité -->
+          <div class="card portrait-card">
+            <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+            <div class="portrait-meta">
+              <label>
+                <span class="label-text">Nom&nbsp;:</span>
+                <input type="text" name="name" value="{{data.name}}" placeholder="Nom du personnage" />
+              </label>
+              <label>
+                <span class="label-text">Nom d'Éther&nbsp;:</span>
+                <input type="text" name="system.ether.name" value="{{systemData.ether.name}}" placeholder="Nom d'Éther" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Statistiques rapides -->
+          <div class="card quick-stats">
+            <div class="stat-row">
+              <span>PV&nbsp;:</span>
+              <input type="number" name="system.health.value" value="{{systemData.health.value}}" />
+              <span>/</span>
+              <input type="number" name="system.health.max" value="{{systemData.health.max}}" />
+            </div>
+            <div class="stat-row">
+              <span>Éther&nbsp;:</span>
+              <input type="number" name="system.power.value" value="{{systemData.power.value}}" />
+              <span>/</span>
+              <input type="number" name="system.power.max" value="{{systemData.power.max}}" />
+            </div>
+            <div class="stat-row">
+              <span>PC&nbsp;:</span>
+              <input type="number" name="system.pc.value" value="{{systemData.pc.value}}" />
+              <span>/</span>
+              <input type="number" name="system.pc.max" value="{{systemData.pc.max}}" />
+            </div>
+            <div class="stat-row">
+              <span>Argent&nbsp;:</span>
+              <span>Gold</span>
+              <input type="number" name="system.gold.value" value="{{systemData.gold.value}}" />
+              <span>Cuivre</span>
+              <input type="number" name="system.cuivre.value" value="{{systemData.cuivre.value}}" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne de droite : caractéristiques -->
+        <div class="right-column">
+          <div class="card characteristics">
+            <h2>Caractéristiques</h2>
+            <div class="char-grid">
+              {{#each systemData.characteristics as |charData charKey|}}
+                <label class="characteristic-roll" data-char="{{charKey}}">
+                  <span>{{charData.label}}&nbsp;:</span>
+                  <input type="number"
+                         name="system.characteristics.{{charKey}}.value"
+                         value="{{charData.value}}" />
+                </label>
+              {{/each}}
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.general-grid -->
+    </div>
+    <!-- /.tab.general -->
+
+    <!-- Onglet Inventaire -->
+    <div class="tab inventory" data-group="primary" data-tab="inventory">
+      <fieldset>
+        <legend>Inventaire</legend>
+        <ul class="item-list">
+          <li class="inv-row inv-head">
+            <span></span><span>Nom</span><span>Dégâts / Prot. / Qté</span>
+            <span>Portée / Slot</span><span>Type</span><span>Poids</span><span></span>
+          </li>
+          {{#each items as |item id|}}
+            <li class="item inv-row" data-item-id="{{item._id}}">
+              <img src="{{item.img}}" title="{{item.name}}"/>
+              <h4 class="item-name rollable">{{item.name}}</h4>
+
+              {{!-- Colonne dégâts/protection/quantité --}}
+              {{#if (eq item.type "weapon")}}
+                <span>{{item.system.damage}}</span>
+              {{else if (eq item.type "armor")}}
+                <span>{{item.system.armorValue}}</span>
+              {{else}}
+                <span>
+                  {{#if item.system.quantity}}
+                    <input type="number"
+                           class="input-small"
+                           name="items.{{item._id}}.system.quantity"
+                           value="{{item.system.quantity}}"/>
+                  {{else}}—{{/if}}
+                </span>
+              {{/if}}
+
+              {{!-- Portée ou Slot --}}
+              {{#if (eq item.type "weapon")}}
+                <input type="text"
+                       name="items.{{item._id}}.system.range"
+                       value="{{item.system.range}}"
+                       class="input-fixed"
+                       placeholder="Portée" />
+              {{else if (eq item.type "armor")}}
+                <input type="text"
+                       name="items.{{item._id}}.system.slot"
+                       value="{{item.system.slot}}"
+                       class="input-fixed"
+                       placeholder="Slot" />
+              {{else}}
+                <span>—</span>
+              {{/if}}
+
+              {{!-- Type d’arme --}}
+              {{#if (eq item.type "weapon")}}
+                <input type="text"
+                       name="items.{{item._id}}.system.weaponType"
+                       value="{{item.system.weaponType}}"
+                       class="input-fixed"
+                       placeholder="Type" />
+              {{else}}
+                <span>—</span>
+              {{/if}}
+
+              <!-- Poids -->
+              <input type="number"
+                     name="items.{{item._id}}.system.weight"
+                     value="{{item.system.weight}}"
+                     class="weight input-small"
+                     step="0.1"
+                     placeholder="0" />
+
+              <div class="item-controls">
+                <a class="item-control" data-action="edit"   title="Éditer"><i class="fas fa-edit"></i></a>
+                <a class="item-control" data-action="delete" title="Supprimer"><i class="fas fa-trash"></i></a>
+              </div>
+            </li>
+          {{/each}}
+        </ul>
+        <button type="button" class="item-control" data-action="create">
+          <i class="fas fa-plus-circle"></i> Ajouter un objet
+        </button>
+      </fieldset>
+    </div>
+
+    <!-- Onglet Résistances -->
+    <div class="tab resistances" data-group="primary" data-tab="resistances">
+      <fieldset>
+        <legend>Résistances</legend>
+        <table>
+          {{#each systemData.resistances as |val key|}}
+            <tr>
+              <td>{{capitalize key}}</td>
+              <td><input type="number" name="system.resistances.{{key}}" value="{{val}}" /></td>
+            </tr>
+          {{/each}}
+        </table>
+      </fieldset>
+    </div>
+
+    <!-- Onglet Armure -->
+    <div class="tab armor" data-group="primary" data-tab="armor">
+      <fieldset>
+        <legend>Armure</legend>
+        <table>
+          {{#each systemData.armor as |val key|}}
+            <tr>
+              <td>{{capitalize key}}</td>
+              <td><input type="number" name="system.armor.{{key}}" value="{{val}}" /></td>
+            </tr>
+          {{/each}}
+        </table>
+      </fieldset>
+    </div>
+
+    <!-- Onglet Sorts & Compétences -->
+    <div class="tab skills" data-group="primary" data-tab="skills">
+      <fieldset>
+        <legend>Sorts &amp; Compétences</legend>
+        <table>
+          <thead>
+            <tr><th>Nom</th><th>Effet</th><th>Coût (PC/PE)</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {{#each systemData.spells as |spell key|}}
+              <tr>
+                <td><input type="text" name="system.spells.{{key}}.name"  value="{{spell.name}}"  /></td>
+                <td><input type="text" name="system.spells.{{key}}.effect" value="{{spell.effect}}" /></td>
+                <td><input type="text" name="system.spells.{{key}}.cost"   value="{{spell.cost}}"   /></td>
+                <td><button type="button" class="delete-spell" data-key="{{key}}">🗑️</button></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <button type="button" class="add-spell">➕ Ajouter un sort ou une compétence</button>
+      </fieldset>
+    </div>
+
+  </section>
+
+</form>

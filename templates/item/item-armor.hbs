@@ -1,0 +1,84 @@
+<form class="arkania-armor-sheet {{cssClass}}" autocomplete="off">
+
+  <!-- ════════ ENTÊTE (même gabarit que les armes) ═════════ -->
+  <header class="armor-grid">           <!-- 2 colonnes : visuel | infos -->
+
+    <!-- ── Visuel ────────────────────────────────────────── -->
+    <div class="armor-image">
+      <img class="profile-img"
+           src="{{data.img}}"
+           data-edit="img"
+           title="{{data.name}}" />
+    </div>
+
+    <!-- ── Infos principales ─────────────────────────────── -->
+    <div class="armor-core">
+
+      <!-- Nom -->
+      <input class="armor-name"
+             name="name"
+             type="text"
+             value="{{data.name}}"
+             placeholder="Nom de l’armure" />
+
+      <!-- Statistiques (grille en ligne) -->
+      <div class="armor-stats">
+
+        <div class="stat">
+          <label><i class="fas fa-shield-alt"></i> Protection</label>
+          <input name="system.armorValue"
+                 type="number"
+                 min="0"
+                 value="{{systemData.armorValue}}"
+                 placeholder="ex : 4" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-user"></i> Emplacement</label>
+          <input name="system.slot"
+                 type="text"
+                 value="{{systemData.slot}}"
+                 placeholder="Torse / Tête…" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-running"></i> Malus Mouvement</label>
+          <input name="system.movePenalty"
+                 type="number"
+                 step="1"
+                 value="{{systemData.movePenalty}}" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-weight-hanging"></i> Poids&nbsp;(kg)</label>
+          <input name="system.weight"
+                 type="number"
+                 step="0.1"
+                 value="{{systemData.weight}}" />
+        </div>
+
+      </div> <!-- /.armor-stats -->
+
+    </div> <!-- /.armor-core -->
+  </header>
+
+  <!-- Onglet fantôme (obligatoire pour Foundry) -->
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item active" data-tab="description" style="display:none;">Description</a>
+  </nav>
+
+  <!-- ════════ CORPS ═══════════════════════════════════════ -->
+  <section class="sheet-body">
+    <div class="tab active" data-group="primary" data-tab="description">
+      <section class="armor-description">
+        <h2><i class="fas fa-scroll"></i> Description</h2>
+
+        <!-- textarea éditable, même logique que les armes -->
+        <textarea name="system.description"
+                  placeholder="Entrez une description ici…"
+                  rows="8">{{systemData.description}}</textarea>
+      </section>
+    </div>
+  </section>
+
+</form>

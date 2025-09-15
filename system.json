@@ -1,0 +1,44 @@
+{
+  "id": "arkania",
+  "version": "1.0.1",
+  "title": "Arkania VTT",
+  "url": "",
+  "description": "Un système simple pour jouer à Arkania, basé entièrement sur le code de Atropos dans le cadre de son Simple System for Foundry",
+  "license": "LICENSE.txt",
+  "authors": [
+    {
+      "name": "Kake",
+      "url": "https://foundryvtt.com"
+    }
+  ],
+  "esmodules": [ "module/simple.js" ],
+
+  "styles": [
+     "styles/simple.css",
+     "styles/actor.css"
+  ],
+
+
+  "packs": [],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pl",
+      "name": "Polski",
+      "path": "lang/pl.json"
+    }
+  ],
+  "compatibility": {
+    "minimum": "10",
+    "verified": "12"
+  },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": "power",
+  "model": "template.json",
+  "manifest": "",
+  "download": ""
+}

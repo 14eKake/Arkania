@@ -1,0 +1,99 @@
+<form class="flexcol {{cssClass}}" autocomplete="off">
+
+    <!-- EN-TÊTE -->
+    <header class="sheet-header">
+        <img class="profile-img" src="{{data.img}}" data-edit="img" title="{{data.name}}" />
+        <div class="header-fields">
+            <h1 class="charname">
+                <input name="name" type="text" value="{{data.name}}" placeholder="Nom de l'objet" />
+            </h1>
+
+            <div class="flexrow item-meta">
+                <div class="resource">
+                    <label>Quantité</label>
+                    <input type="number" name="system.quantity" value="{{systemData.quantity}}" />
+                </div>
+                <div class="resource">
+                    <label>Poids</label>
+                    <input type="number" name="system.weight" value="{{systemData.weight}}" />
+                </div>
+                <div class="resource">
+                    <label>Valeur</label>
+                    <input type="number" name="system.value" value="{{systemData.value}}" />
+                </div>
+                <div class="resource">
+                    <label>Emplacement</label>
+                    <input type="text" name="system.slot" value="{{systemData.slot}}" placeholder="sac / tête / main..." />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION ONGLET -->
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item" data-tab="description"><i class="fas fa-scroll"></i> Description</a>
+        <a class="item" data-tab="stats"><i class="fas fa-swords"></i> Caractéristiques</a>
+        <a class="item" data-tab="attributes"><i class="fas fa-sliders-h"></i> Attributs</a>
+    </nav>
+
+    <!-- CORPS DE LA FICHE -->
+    <section class="sheet-body">
+
+        <!-- Onglet DESCRIPTION -->
+        <div class="tab" data-group="primary" data-tab="description">
+            {{editor descriptionHTML target="system.description" button=true editable=editable engine="prosemirror"}}
+        </div>
+
+        <!-- Onglet CARACTÉRISTIQUES -->
+        <div class="tab" data-group="primary" data-tab="stats">
+            <div class="grid grid-2col">
+                <div class="resource">
+                    <label>Degats</label>
+                    <input type="text" name="system.damage" value="{{systemData.damage}}" placeholder="ex: 1d8 + FOR" />
+                </div>
+                <div class="resource">
+                    <label>Type d'objet</label>
+                    <input type="text" name="system.type" value="{{systemData.type}}" placeholder="arme, armure, potion..." />
+                </div>
+                <div class="resource">
+                    <label>Bonus</label>
+                    <input type="text" name="system.bonus" value="{{systemData.bonus}}" placeholder="+1 DEF, +2 Force..." />
+                </div>
+                <div class="resource">
+                    <label>Effets</label>
+                    <input type="text" name="system.effects" value="{{systemData.effects}}" placeholder="Poison, Feu, Guérison..." />
+                </div>
+            </div>
+        </div>
+
+        <!-- Onglet ATTRIBUTS DYNAMIQUES -->
+        <div class="tab attributes" data-group="primary" data-tab="attributes">
+
+            <!-- Liste non groupée -->
+            <header class="attributes-header flexrow">
+                <span class="attribute-key">{{localize "SIMPLE.AttributeKey"}}</span>
+                <span class="attribute-value">{{localize "SIMPLE.AttributeValue"}}</span>
+                <span class="attribute-label">{{localize "SIMPLE.AttributeLabel"}}</span>
+                <span class="attribute-dtype">{{localize "SIMPLE.AttributeDtype"}}</span>
+                <a class="attribute-control" data-action="create" data-group="{{group}}">
+                    <i class="fas fa-plus"></i>
+                </a>
+            </header>
+
+            {{> "systems/imperator/templates/parts/sheet-attributes.html" attributes=systemData.ungroupedAttributes dtypes=dtypes}}
+
+            <!-- Groupes -->
+            <div class="groups">
+                {{> "systems/imperator/templates/parts/sheet-groups.html" attributes=systemData.groupedAttributes groups=systemData.groups dtypes=dtypes}}
+                <div class="group-controls flexrow">
+                    <input class="group-prefix" type="text" value="" />
+                    <a class="button group-control" data-action="create-group">
+                        <i class="fas fa-plus"></i> Ajouter un groupe
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+</form>

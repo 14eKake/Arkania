@@ -1,0 +1,62 @@
+<form class="arkania-weapon-sheet {{cssClass}}" autocomplete="off">
+
+  <header class="weapon-grid">
+    <div class="weapon-image">
+      <img class="profile-img"
+           src="{{data.img}}"
+           data-edit="img"
+           title="{{data.name}}" />
+    </div>
+
+    <div class="weapon-core">
+      <input class="weapon-name"
+             name="name"
+             type="text"
+             value="{{data.name}}"
+             placeholder="Nom de l'arme" />
+
+      <div class="weapon-stats">
+        <div class="stat">
+          <label><i class="fas fa-burst"></i> Dégâts</label>
+          <input name="system.damage" type="text" value="{{systemData.damage}}" placeholder="ex : 1d8 +2" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-bullseye"></i> Portée</label>
+          <input name="system.range" type="text" value="{{systemData.range}}" placeholder="ex : 10 m" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-swords"></i> Type</label>
+          <input name="system.weaponType" type="text" value="{{systemData.weaponType}}" placeholder="tranchante…" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-hammer"></i> Bonus ATQ</label>
+          <input name="system.attackBonus" type="number" value="{{systemData.attackBonus}}" />
+        </div>
+
+        <div class="stat">
+          <label><i class="fas fa-weight-hanging"></i> Poids (kg)</label>
+          <input name="system.weight" type="number" step="0.1" value="{{systemData.weight}}" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sheet-tabs tabs" data-group="primary">
+    <a class="item active" data-tab="description" style="display:none;">Description</a>
+  </nav>
+
+  <section class="sheet-body">
+    <div class="tab active" data-group="primary" data-tab="description">
+      <section class="weapon-description">
+        <h2><i class="fas fa-scroll"></i> Description</h2>
+        <textarea name="system.description"
+                  placeholder="Entrez une description ici..."
+                  rows="8">{{systemData.description}}</textarea>
+      </section>
+    </div>
+  </section>
+
+</form>
